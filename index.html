@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jawab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jawab">
+<meta name="theme-color" content="#0b5d43">
+<style>
+@font-face{font-family:Amiri;src:url(polices/Amiri-Regular.ttf)}
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d2b2a;--soft:#6d7b78;--main:#0f4c4a;--accent:#c4872b;--line:#e7dfcf;--ok:#2e8b57;--ko:#b8453a;--me:#e3f0ec;--them:#f3ead8}
+html.sombre{--bg:#0d1b1b;--card:#152727;--ink:#eef3ef;--soft:#93a8a3;--main:#1c6a66;--accent:#e6b45c;--line:#25403f;--me:#1c3b38;--them:#2d3126}
+html.terracotta{--bg:#f9eee3;--card:#fffaf3;--ink:#33201b;--soft:#87706a;--main:#9c3d2a;--accent:#b8741c;--line:#eeddcc;--me:#f6e0d5;--them:#e3ecf2}
+html.nuit{--bg:#0e1326;--card:#171e37;--ink:#f1efe6;--soft:#9aa0bb;--main:#27325c;--accent:#e6bd62;--line:#2a3358;--me:#222c52;--them:#2f2a22}
+html.violet{--bg:#171028;--card:#231a3a;--ink:#f3eefb;--soft:#a99cc4;--main:#4a3478;--accent:#f0c46c;--line:#382b58;--me:#34265a;--them:#3a2b33}
+html.manuscrit{--bg:#efe4c8;--card:#f8f0da;--ink:#3a2a14;--soft:#836f4c;--main:#6b4a22;--accent:#9a3b22;--line:#dccb9f;--me:#eadbb2;--them:#e2d9c4}
+.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.theme{border:2px solid transparent;border-radius:18px;padding:18px 12px;font:inherit;font-weight:700;text-align:left}
+.theme i{display:block;width:44px;height:10px;border-radius:9px;margin-top:10px}
+.theme.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--main);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{font-size:21px;flex:1;font-family:Georgia,serif;letter-spacing:.3px}
+.top button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:12px;min-width:38px;height:38px;font-size:17px}
+input.search{width:100%;margin-top:11px;border:0;border-radius:14px;padding:12px 14px;font-size:16px;background:var(--card);color:var(--ink);outline:none}
+main{padding:14px 14px 20px;max-width:640px;margin:0 auto}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--soft);margin:18px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;font-size:12.5px;color:var(--ink);font-family:inherit}
+.cat b{display:block;font-size:26px;margin-bottom:5px;font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.q{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.q span{flex:1}
+.fav{background:none;border:0;font-size:22px;color:var(--soft);line-height:1}
+.fav.on{color:var(--ko)}
+.bulle{border-radius:14px;padding:10px 12px;margin-top:10px;position:relative}
+.them{background:var(--them);margin-right:26px}
+.me{background:var(--me);margin-left:26px}
+.lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);display:flex;justify-content:space-between;align-items:center}
+.play{border:1px solid var(--accent);background:var(--main);color:#fff;width:34px;height:34px;border-radius:50%;font-size:13px;flex:none}
+.play.on{background:var(--accent)}
+.ar{font-family:Amiri,serif;font-size:26px;line-height:1.9;direction:rtl;text-align:right}
+.tr{font-style:italic;font-weight:600}
+.fr{color:var(--soft);font-size:14.5px;margin-top:2px}
+.note{font-size:13.5px;margin-top:9px}
+.src{font-size:12px;color:var(--soft);margin-top:6px}
+.ligne{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;color:var(--ink);font:inherit;display:block}
+.ligne .tr{display:block}
+.ligne small{color:var(--soft);display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 13px;font:inherit;font-size:13.5px}
+.chip.on{background:var(--main);border-color:var(--main);color:#fff}
+.mot{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.mot .ar{font-size:23px}
+.btn{width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:700;background:var(--main);color:#fff;margin-bottom:10px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn small{display:block;font-weight:400;opacity:.75;font-size:13px}
+.choix{width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:9px;font:inherit}
+.choix.ok{border-color:var(--ok);background:rgba(46,139,87,.14)}
+.choix.ko{border-color:var(--ko);background:rgba(184,69,58,.12)}
+.barre{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.barre i{display:block;height:100%;background:var(--accent)}
+.vide{text-align:center;color:var(--soft);padding:30px 16px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--soft);font:inherit;font-size:11.5px}
+nav button b{display:block;font-size:20px;font-weight:400;filter:grayscale(1);opacity:.65}
+nav button.on{color:var(--ink);font-weight:700}
+nav button.on b{filter:none;opacity:1}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px;font-size:13px;margin-bottom:8px}
+/* ---------- style « affiche », comme le logo ---------- */
+@font-face{font-family:Anton;src:url(polices/Anton-Regular.ttf)}
+:root{--head:var(--main);--band:var(--accent);--bandink:#fff;--btn:var(--main);--btnink:#fff;--surbg:var(--soft);--melab:var(--accent);--titre:Anton,'Arial Narrow',sans-serif}
+html.affiche{--bg:#0b5d43;--card:#f7efd9;--ink:#06372a;--soft:#586b5c;--main:#0b5d43;--accent:#8f6710;--line:#ddcfa6;--me:#06372a;--them:#efdfae;--band:#e8bd55;--bandink:#06372a;--btn:#e8bd55;--btnink:#06372a;--surbg:#e6eedd;--melab:#e8bd55}
+html.affiche .play{background:#0b5d43}
+html.affiche .play.on{background:#8f6710}
+html.affiche .me{color:#f7efd9}
+html.affiche .me .fr{color:#c3d3c2}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23e8bd55' stroke-width='1.6' opacity='.13'%3E%3Crect x='23' y='23' width='44' height='44'/%3E%3Crect x='23' y='23' width='44' height='44' transform='rotate(45 45 45)'/%3E%3Cpath d='M0 45H14M76 45H90M45 0V14M45 76V90'/%3E%3C/g%3E%3C/svg%3E")}
+header{background:var(--head);padding-bottom:20px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:16px;background:var(--band);clip-path:polygon(0 56%,100% 0,100% 44%,0 100%)}
+.top h1{font:400 28px/1.15 var(--titre);text-transform:uppercase;letter-spacing:1px}
+.top button,input.search{border-radius:6px}
+main{padding-top:22px}
+h2{font:400 17px/1.3 var(--titre);color:var(--bandink);background:var(--band);display:table;padding:5px 14px 4px;transform:rotate(-2.5deg);margin:22px 0 14px}
+.hero{margin:-4px -14px 18px;overflow:hidden;padding:18px 0}
+.hero div{background:var(--band);color:var(--bandink);transform:rotate(-4deg) scale(1.04);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 22px}
+.hero b{font:400 25px/1.1 var(--titre);text-transform:uppercase}
+.hero span{font:42px/1.3 Amiri,serif}
+.grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.cat{border:0;border-radius:6px;min-height:86px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font:400 18px/1.15 var(--titre);text-transform:uppercase}
+.cat b{font-size:22px;margin:0 0 6px;align-self:flex-end}
+.cat:nth-child(4n+2),.cat:nth-child(4n+3){background:var(--band);color:var(--bandink)}
+.cat:last-child:nth-child(odd){grid-column:1/-1}
+.card,.ligne,.choix{border-radius:8px}
+.bulle{border-radius:4px;border-left:5px solid var(--band)}
+.lab{font:400 13px/1.3 var(--titre);color:var(--accent)}
+.me .lab{color:var(--melab)}
+.btn{background:var(--btn);color:var(--btnink);border-radius:6px;font:400 19px/1.3 var(--titre);text-transform:uppercase;letter-spacing:.5px}
+.btn small{font:14px/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.card .btn{background:var(--main);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink)}
+.chip{border-radius:4px}
+.chip.on{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.vide{color:var(--surbg)}
+.card.vide{color:var(--soft)}
+.choix.ok{background:linear-gradient(rgba(46,139,87,.28),rgba(46,139,87,.28)),var(--card)}
+.choix.ko{background:linear-gradient(rgba(184,69,58,.25),rgba(184,69,58,.25)),var(--card)}
+nav{background:var(--band);border:0;gap:2px;padding:14px 4px calc(6px + env(safe-area-inset-bottom));clip-path:polygon(0 10px,100% 0,100% 100%,0 100%)}
+nav button{color:var(--bandink);font:400 13px/1.2 var(--titre);text-transform:uppercase;padding:2px 0 4px;white-space:nowrap}
+nav button b{font:19px/1.35 Amiri,serif;filter:none;opacity:1}
+nav button.on{background:var(--head);color:#fff;font-weight:400;transform:skewY(-4deg)}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <button id="retour" onclick="handleBack()" hidden aria-label="Retour">‹</button>
+    <h1 id="titre">Jawab</h1>
+    <button id="lent" onclick="toggleLent()" aria-label="Voix lente">🐢</button>
+    <button onclick="if(vue[0]!=='themes')go('themes')" aria-label="Thèmes">🎨</button>
+  </div>
+  <input class="search" id="search" type="search" placeholder="Cherche : éternue, décès, merci…" oninput="chercher(this.value)">
+</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<script src="data.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = 'jawab';
+let S = {fav:[], bon:{}, theme:null, lent:false, best:{}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const MOTS = Object.entries(LEXIQUE).flatMap(([th, l]) => l.map(([t, ar, def]) => ({id:'m:' + t, th, t, ar, def})));
+const motById = Object.fromEntries(MOTS.map(m => [m.id, m]));
+const catOf = id => CATS.find(c => c[0] === id);
+
+/* ---------- audio ---------- */
+const norm = t => t.normalize('NFC').replace(/[ـ‍]/g, '').replace(/\s+/g, ' ').trim();
+function fnv(s) { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); }
+let sons = null, blob = null, lecteur = null, btnOn = null;
+async function charger() {
+  if (sons) return;
+  const j = await (await fetch('sons.json')).json();
+  const parts = [];
+  for (let k = 0; k < j._parts; k++) parts.push(await (await fetch('sons-' + k + '.bin')).arrayBuffer());
+  blob = new Blob(parts); sons = j;
+}
+function stopAudio() { if (lecteur) { lecteur.pause(); lecteur = null; } if (btnOn) btnOn.classList.remove('on'); btnOn = null; if (window.AN) AN.stop(); }
+async function dire(texte, btn) {
+  stopAudio();
+  try {
+    await charger();
+    const s = sons[fnv(norm(texte))];
+    if (!s) throw 0;
+    lecteur = new Audio(URL.createObjectURL(blob.slice(s[0], s[0] + s[1], 'audio/mpeg')));
+    lecteur.playbackRate = S.lent ? .7 : 1;
+    btnOn = btn; if (btn) btn.classList.add('on');
+    lecteur.onended = stopAudio;
+    await lecteur.play();
+  } catch (e) {
+    if (window.AN) AN.speak(texte, 'ar-SA', S.lent ? .6 : .9, 'x');
+    else if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(texte); u.lang = 'ar-SA'; u.rate = S.lent ? .6 : .9; speechSynthesis.speak(u); }
+  }
+}
+window.onTtsDone = () => {};
+const play = ar => ar[0] === '(' ? '' : `<button class="play" data-ar="${esc(ar)}" aria-label="Écouter">▶</button>`;
+document.addEventListener('click', e => {
+  const p = e.target.closest('.play'); if (p) return dire(p.dataset.ar, p);
+  const f = e.target.closest('[data-fav]');
+  if (f) { const id = f.dataset.fav, i = S.fav.indexOf(id); i < 0 ? S.fav.push(id) : S.fav.splice(i, 1); save(); f.classList.toggle('on', i < 0); f.textContent = i < 0 ? '♥' : '♡'; return; }
+  const g = e.target.closest('[data-go]'); if (g) go(...g.dataset.go.split('|'));
+});
+
+/* ---------- affichage des fiches ---------- */
+const coeur = id => `<button class="fav ${S.fav.includes(id) ? 'on' : ''}" data-fav="${esc(id)}" aria-label="Favori">${S.fav.includes(id) ? '♥' : '♡'}</button>`;
+function bulle(cls, label, [ar, tr, fr]) {
+  return `<div class="bulle ${cls}"><div class="lab">${label}${play(ar)}</div>${ar[0] === '(' ? '' : `<div class="ar" lang="ar">${ar}</div>`}<div class="tr">${tr}</div><div class="fr">${fr}</div></div>`;
+}
+function fiche(i) {
+  return `<article class="card"><div class="q"><span>${catOf(i.c)[1]} ${i.q}</span>${coeur(i.id)}</div>
+  ${i.d ? bulle('them', 'On te dit', i.d) : ''}${bulle('me', i.d ? 'Tu réponds' : 'Tu dis', i.r)}
+  ${i.n ? `<div class="note">💡 ${i.n}</div>` : ''}${i.s ? `<div class="src">📖 ${i.s}</div>` : ''}</article>`;
+}
+const carteMot = m => `<article class="card"><div class="mot"><div><b>${m.t}</b></div>${coeur(m.id)}</div>
+  <div class="mot">${play(m.ar)}<div class="ar" lang="ar">${m.ar}</div></div><div class="fr">${m.def}</div></article>`;
+
+/* ---------- navigation ---------- */
+const TABS = [['accueil','موقف','Situations'], ['ondit','سمعت','On me dit'], ['quiz','سؤال','Quiz'], ['lexique','معجم','Lexique'], ['favoris','مفضّل','Favoris']];
+let vue = ['accueil'], pile = [], theme = 'Tout';
+function go(v, arg) { pile.push(vue); vue = [v, arg]; render(); scrollTo(0, 0); }
+function onglet(v) { pile = []; vue = [v]; $('#search').value = ''; Q = null; render(); scrollTo(0, 0); }
+function handleBack() {
+  if ($('#search').value) { $('#search').value = ''; render(); return true; }
+  if (pile.length) { vue = pile.pop(); Q = null; render(); return true; }
+  if (vue[0] !== 'accueil') { onglet('accueil'); return true; }
+  return false;
+}
+function render() {
+  stopAudio();
+  const [v, arg] = vue;
+  $('#retour').hidden = !pile.length;
+  $('#search').hidden = v === 'quiz' || v === 'themes';
+  $('#titre').textContent = v === 'cat' ? catOf(arg)[2] : v === 'fiche' ? 'Expression' : v === 'themes' ? 'Thèmes' : v === 'accueil' ? 'Jawab' : TABS.find(t => t[0] === v)[2];
+  const actif = v === 'cat' || v === 'fiche' || v === 'themes' ? (pile[0] || ['accueil'])[0] : v;
+  $('#nav').innerHTML = TABS.map(([id, ic, n]) => `<button class="${id === actif ? 'on' : ''}" onclick="onglet('${id}')"><b>${ic}</b>${n}</button>`).join('');
+  $('#main').innerHTML = VUES[v](arg);
+}
+const duJour = () => { const l = ITEMS.filter(i => !i.noquiz && i.c !== 'dialecte'); return l[Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) * 37 % l.length]; };
+const VUES = {
+  accueil: () => `<div class="hero"><div><b>Dans quelle<br>situation ?</b><span lang="ar">جواب</span></div></div><div class="grid">${CATS.map(([id, ic, n]) => `<button class="cat" data-go="cat|${id}"><b>${ic}</b>${n}</button>`).join('')}</div><h2>Expression du jour</h2>${fiche(duJour())}`,
+  cat: id => ITEMS.filter(i => i.c === id).map(fiche).join(''),
+  fiche: id => fiche(byId[id]),
+  ondit: () => `<p class="vide" style="padding:2px 6px 12px">Touche ce qu'on vient de te dire pour voir la réponse.</p>` + ITEMS.filter(i => i.d).map(i => `<button class="ligne" data-go="fiche|${i.id}"><span class="tr">« ${i.d[1]} »</span><small>${i.d[2]}</small></button>`).join(''),
+  lexique: () => `<div class="chips">${['Tout', ...Object.keys(LEXIQUE)].map(t => `<button class="chip ${t === theme ? 'on' : ''}" onclick="theme=this.textContent;render()">${t}</button>`).join('')}</div>` + MOTS.filter(m => theme === 'Tout' || m.th === theme).map(carteMot).join(''),
+  favoris: () => (S.fav.length ? S.fav.map(id => byId[id] ? fiche(byId[id]) : motById[id] ? carteMot(motById[id]) : '').join('') : `<p class="vide">Touche ♡ sur une expression ou un mot pour le retrouver ici.</p>`) +
+    `<h2>Sauvegarde</h2><textarea id="code" rows="3" placeholder="Code de sauvegarde"></textarea><button class="btn alt" onclick="exporter()">Créer mon code<small>à copier pour le garder ou changer de téléphone</small></button><button class="btn alt" onclick="importer()">Restaurer le code collé</button>`,
+  quiz: () => Q ? vueQuiz() : menuQuiz(),
+  themes: () => `<div class="themes">${THEMES.map(([id, n, bg, ink, main, acc]) => `<button class="theme ${(S.theme || '') === id ? 'on' : ''}" style="background:${bg};color:${ink}" onclick="choisirTheme('${id}')">${n}<i style="background:linear-gradient(90deg,${main} 60%,${acc} 60%)"></i></button>`).join('')}</div>`
+};
+
+/* ---------- recherche ---------- */
+const pli = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ch/g, 'sh').replace(/[^a-z0-9ء-ي]/g, '').replace(/(.)\1+/g, '$1');
+const arNu = s => s.replace(/[ً-ْٰ]/g, '');
+const idx = ITEMS.map(i => [i, pli([i.q, ...(i.d || []), ...i.r, i.n || '', catOf(i.c)[2]].map(arNu).join(' '))]);
+const idxM = MOTS.map(m => [m, pli(m.t + arNu(m.ar) + m.def)]);
+function chercher(q) {
+  const mots = q.split(/\s+/).map(x => pli(arNu(x))).filter(Boolean);
+  if (!mots.length) return render();
+  const ok = t => mots.every(m => t.includes(m));
+  const a = idx.filter(x => ok(x[1])).map(x => fiche(x[0])), b = idxM.filter(x => ok(x[1])).map(x => carteMot(x[0]));
+  $('#main').innerHTML = (a.length ? `<h2>Expressions (${a.length})</h2>` + a.join('') : '') + (b.length ? `<h2>Mots (${b.length})</h2>` + b.join('') : '') || `<p class="vide">Rien trouvé. Essaie un autre mot.</p>`;
+}
+
+/* ---------- quiz ---------- */
+let Q = null;
+const melange = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const MODES = {
+  repond: {n:'On te dit… tu réponds ?', s:'La bonne réponse à ce que tu entends', pool:() => ITEMS.filter(i => i.d && !i.noquiz), q:i => ['On te dit', `<div class="ar">${i.d[0]}</div><div class="tr">${i.d[1]}</div>`, i.d[0]], a:i => i.r[1], sub:i => i.r[2]},
+  situation: {n:'Quoi dire dans cette situation ?', s:'Trouve la bonne formule', pool:() => ITEMS.filter(i => !i.d && !i.noquiz), q:i => ['Situation', `<div style="font-size:19px;font-weight:600">${i.q}</div>`], a:i => i.r[1], sub:i => i.r[2]},
+  mots: {n:'Que veut dire ce mot ?', s:'Le lexique', pool:() => MOTS, q:m => ['Le mot', `<div class="ar">${m.ar}</div><div class="tr">${m.t}</div>`, m.ar], a:m => m.def, sub:() => ''}
+};
+function menuQuiz() {
+  return Object.entries(MODES).map(([k, m]) => {
+    const p = m.pool(), n = p.filter(x => S.bon[x.id] >= 2).length;
+    return `<div class="card"><button class="btn" onclick="demarrer('${k}')">${m.n}<small>${m.s}</small></button><div class="fr">${n} / ${p.length} acquis${S.best[k] != null ? ` · record ${S.best[k]}/10` : ''}</div><div class="barre"><i style="width:${100 * n / p.length}%"></i></div></div>`;
+  }).join('') + `<p class="vide">Une question est « acquise » après deux bonnes réponses. Les autres reviennent en priorité.</p>`;
+}
+function demarrer(mode) {
+  const p = MODES[mode].pool();
+  const ordre = melange(p).sort((a, b) => Math.min(S.bon[a.id] || 0, 2) - Math.min(S.bon[b.id] || 0, 2));
+  Q = {mode, list:melange(ordre.slice(0, 10)), k:0, score:0, rep:null};
+  pile = [['quiz']]; preparer(); render();
+}
+function preparer() {
+  const m = MODES[Q.mode], x = Q.list[Q.k];
+  if (!x) return;
+  // jamais deux réponses identiques, ni une réponse valable pour la même question posée
+  const pris = new Set([pli(m.a(x))]);
+  const valables = new Set(m.pool().filter(y => x.d && y.d && pli(y.d[1]) === pli(x.d[1])).map(y => pli(m.a(y))));
+  const autres = [];
+  for (const y of melange(m.pool())) {
+    const k = pli(m.a(y));
+    if (!pris.has(k) && !valables.has(k) && !(k.startsWith('amin') && pli(m.a(x)).startsWith('amin'))) { pris.add(k); autres.push(y); }
+    if (autres.length === 3) break;
+  }
+  Q.choix = melange([x, ...autres]); Q.rep = null;
+}
+function vueQuiz() {
+  const m = MODES[Q.mode], x = Q.list[Q.k];
+  if (!x) return `<div class="card vide"><div style="font-size:48px">${Q.score >= 8 ? '🌟' : '💪'}</div><div style="font-size:30px;font-weight:700;color:var(--ink)">${Q.score} / ${Q.list.length}</div><p>${Q.score >= 8 ? 'Mā shāʾa Llāh !' : 'Continue, ça rentre.'}</p></div><button class="btn" onclick="demarrer('${Q.mode}')">Rejouer</button><button class="btn alt" onclick="handleBack()">Autre quiz</button>`;
+  const [label, html, ar] = m.q(x);
+  const fini = Q.rep !== null;
+  return `<div class="barre"><i style="width:${100 * Q.k / Q.list.length}%"></i></div>
+  <div class="card"><div class="lab">${label} · ${Q.k + 1}/${Q.list.length}${ar ? play(ar) : ''}</div>${html}</div>
+  ${Q.choix.map((c, n) => `<button class="choix ${fini ? (c === x ? 'ok' : n === Q.rep ? 'ko' : '') : ''}" onclick="repondre(${n})">${m.a(c)}${fini && c === x && m.sub(c) ? `<div class="fr">${m.sub(c)}</div>` : ''}</button>`).join('')}
+  ${fini ? `${x.r && x.r[0][0] !== '(' ? `<div class="card"><div class="lab">Écoute${play(x.r[0])}</div><div class="ar">${x.r[0]}</div></div>` : ''}<button class="btn" onclick="suivant()">Continuer</button>` : ''}`;
+}
+function repondre(n) {
+  if (Q.rep !== null) return;
+  const x = Q.list[Q.k]; Q.rep = n;
+  if (Q.choix[n] === x) { Q.score++; S.bon[x.id] = (S.bon[x.id] || 0) + 1; } else S.bon[x.id] = 0;
+  save(); render();
+}
+function suivant() {
+  Q.k++;
+  if (Q.k >= Q.list.length) { S.best[Q.mode] = Math.max(S.best[Q.mode] || 0, Q.score); save(); }
+  preparer(); render(); scrollTo(0, 0);
+}
+
+/* ---------- réglages ---------- */
+const THEMES = [ // id, nom, fond, texte, couleur principale, accent
+  ['', 'Vert & or (logo)', '#0b5d43', '#f7efd9', '#06372a', '#e8bd55'],
+  ['clair', 'Émeraude', '#f6f1e7', '#1d2b2a', '#0f4c4a', '#c4872b'],
+  ['sombre', 'Émeraude nuit', '#0d1b1b', '#eef3ef', '#1c6a66', '#e6b45c'],
+  ['terracotta', 'Terracotta', '#f9eee3', '#33201b', '#9c3d2a', '#b8741c'],
+  ['nuit', 'Nuit & or', '#0e1326', '#f1efe6', '#27325c', '#e6bd62'],
+  ['violet', 'Violet', '#171028', '#f3eefb', '#4a3478', '#f0c46c'],
+  ['manuscrit', 'Manuscrit', '#efe4c8', '#3a2a14', '#6b4a22', '#9a3b22']
+];
+function appliquer() {
+  const t = THEMES.some(x => x[0] && x[0] === S.theme) ? S.theme : 'affiche';
+  document.documentElement.className = t;
+  const main = t === 'affiche' ? '#0b5d43' : THEMES.find(x => x[0] === t)[4];
+  $('meta[name=theme-color]').content = main;
+  if (window.AN && AN.barres) AN.barres(main);
+  $('#lent').style.background = S.lent ? 'var(--accent)' : '';
+}
+function choisirTheme(id) { S.theme = id; save(); appliquer(); render(); }
+function toggleLent() { S.lent = !S.lent; save(); appliquer(); }
+function exporter() { const c = $('#code'); c.value = 'JAWAB1:' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); c.select(); try { document.execCommand('copy'); } catch (e) {} }
+function importer() {
+  try {
+    const v = $('#code').value.trim(); if (!v.startsWith('JAWAB1:')) throw 0;
+    const o = JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
+    if (!Array.isArray(o.fav)) throw 0;
+    Object.assign(S, o); save(); appliquer(); render(); alert('Restauré.');
+  } catch (e) { alert('Code non reconnu.'); }
+}
+
+appliquer();
+if (location.search === '?speech') {
+  // liste des textes à prononcer, lue par outils/gen_sons.py
+  const l = [];
+  ITEMS.forEach(i => [i.d, i.r].forEach(x => { if (x && x[0][0] !== '(') l.push([x[0], i.v || 'sa']); }));
+  MOTS.forEach(m => l.push([m.ar, 'sa']));
+  document.body.innerHTML = '<pre id="sp">' + esc(JSON.stringify(l)) + '</pre>';
+} else {
+  render();
+  charger().catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.AN) navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
